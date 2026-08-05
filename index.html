@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>나현진 실무 도서 큐레이션</title>
+  <meta name="description" content="YES24에서 만나는 나현진 저자의 실무, AI, 생산성, 사내 교육 도서 5권 큐레이션.">
+  <meta property="og:title" content="나현진 실무 도서 큐레이션">
+  <meta property="og:description" content="일을 정리하고, AI 도구를 이해하고, 조직 학습을 설계하는 다섯 권.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --paper: #fbfaf6;
+      --paper-deep: #f0eee6;
+      --ink: #18201c;
+      --muted: #67716d;
+      --line: #ddd8cc;
+      --green: #2f6f55;
+      --green-deep: #194435;
+      --clay: #b06943;
+      --sky: #d9e8e3;
+      --white: #ffffff;
+      --shadow: 0 18px 48px rgba(31, 43, 38, .12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(47, 111, 85, .35);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(221, 216, 204, .8);
+      background: rgba(251, 250, 246, .86);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--green);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      font-size: 13px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      padding: 8px 10px;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-deep);
+      background: var(--paper-deep);
+    }
+
+    .hero {
+      padding: 70px 0 40px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      align-items: center;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green-deep);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--green);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 22px;
+      font-family: "Georgia", "Noto Serif KR", serif;
+      font-size: clamp(42px, 6vw, 74px);
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin-bottom: 28px;
+      color: #3b4641;
+      font-size: clamp(17px, 2.2vw, 21px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 11px 16px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn.primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 620px;
+    }
+
+    .fact {
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .fact strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .cover-stack {
+      position: relative;
+      min-height: 440px;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .cover-stack::before {
+      content: "";
+      position: absolute;
+      inset: 46px 18px 22px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, transparent 49%, rgba(47, 111, 85, .12) 50%, transparent 51%),
+        var(--sky);
+      transform: rotate(-2deg);
+      z-index: -1;
+    }
+
+    .cover-rail {
+      display: grid;
+      grid-template-columns: repeat(5, 74px);
+      align-items: end;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 360px;
+    }
+
+    .cover-rail img {
+      width: 100%;
+      aspect-ratio: 3 / 4.25;
+      object-fit: cover;
+      border-radius: 3px;
+      box-shadow: var(--shadow);
+      background: var(--white);
+      transform-origin: bottom center;
+    }
+
+    .cover-rail img:nth-child(1) {
+      transform: translateY(38px) rotate(-7deg);
+    }
+
+    .cover-rail img:nth-child(2) {
+      transform: translateY(7px) rotate(-3deg);
+    }
+
+    .cover-rail img:nth-child(3) {
+      transform: translateY(-18px) rotate(2deg);
+    }
+
+    .cover-rail img:nth-child(4) {
+      transform: translateY(4px) rotate(5deg);
+    }
+
+    .cover-rail img:nth-child(5) {
+      transform: translateY(34px) rotate(8deg);
+    }
+
+    .stack-caption {
+      position: absolute;
+      right: 10px;
+      bottom: 22px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: rgba(251, 250, 246, .92);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 26px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin-bottom: 0;
+      font-family: "Georgia", "Noto Serif KR", serif;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.14;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 430px;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      min-height: 40px;
+      padding: 8px 14px;
+      transition: background .18s ease, color .18s ease, border-color .18s ease;
+    }
+
+    .filter-button[aria-pressed="true"],
+    .filter-button:hover {
+      border-color: var(--green);
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .book-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: 0 10px 26px rgba(31, 43, 38, .06);
+      transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .book-card.is-hidden {
+      display: none;
+    }
+
+    .cover-box {
+      display: grid;
+      place-items: center;
+      min-height: 238px;
+      padding: 20px;
+      background: linear-gradient(180deg, #f5f3eb, #e8eee9);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cover-box img {
+      width: min(138px, 80%);
+      aspect-ratio: 3 / 4.25;
+      object-fit: cover;
+      border-radius: 3px;
+      box-shadow: 0 14px 30px rgba(24, 32, 28, .18);
+    }
+
+    .book-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 18px;
+    }
+
+    .book-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 2px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .book-card h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      line-height: 1.32;
+      letter-spacing: 0;
+    }
+
+    .book-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .book-card .price {
+      margin-top: auto;
+      color: var(--green-deep);
+      font-weight: 900;
+    }
+
+    .book-card .buy {
+      margin-top: 14px;
+      border-color: var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .book-card .buy:hover {
+      border-color: var(--green);
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .path {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .path .section-head p,
+    .path .step p {
+      color: rgba(251, 250, 246, .72);
+    }
+
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: rgba(251, 250, 246, .2);
+      border: 1px solid rgba(251, 250, 246, .2);
+    }
+
+    .step {
+      min-height: 220px;
+      padding: 24px;
+      background: var(--ink);
+    }
+
+    .step .num {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(251, 250, 246, .36);
+      border-radius: 50%;
+      color: var(--sky);
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .note-section {
+      border-top: 1px solid var(--line);
+    }
+
+    .note {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .note-title {
+      position: sticky;
+      top: 92px;
+    }
+
+    .note-title h2 {
+      font-family: "Georgia", "Noto Serif KR", serif;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.16;
+    }
+
+    .note-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .note-item {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .note-item strong {
+      color: var(--green-deep);
+      font-size: 14px;
+    }
+
+    .note-item p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .cta-band {
+      padding: 56px 0 80px;
+    }
+
+    .cta-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 22px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .cta-box h2 {
+      margin-bottom: 6px;
+      font-family: "Georgia", "Noto Serif KR", serif;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+    }
+
+    .cta-box p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .note,
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .path-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .note-title {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .hero {
+        padding-top: 46px;
+      }
+
+      .hero-grid {
+        gap: 28px;
+      }
+
+      .book-grid,
+      .path-grid,
+      .note-item {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .fact strong {
+        font-size: 18px;
+      }
+
+      .fact span {
+        font-size: 12px;
+      }
+
+      .cover-stack {
+        min-height: 250px;
+      }
+
+      .cover-rail {
+        grid-template-columns: repeat(5, 48px);
+        min-height: 180px;
+      }
+
+      .cover-rail img:nth-child(1) {
+        transform: translateY(12px) rotate(-7deg);
+      }
+
+      .cover-rail img:nth-child(2) {
+        transform: translateY(-4px) rotate(-3deg);
+      }
+
+      .cover-rail img:nth-child(3) {
+        transform: translateY(-14px) rotate(2deg);
+      }
+
+      .cover-rail img:nth-child(4) {
+        transform: translateY(-3px) rotate(5deg);
+      }
+
+      .cover-rail img:nth-child(5) {
+        transform: translateY(10px) rotate(8deg);
+      }
+
+      .stack-caption {
+        right: 0;
+        bottom: 0;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      section {
+        padding: 54px 0;
+      }
+
+      .cover-box {
+        min-height: 220px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav" aria-label="주요 탐색">
+      <a class="brand" href="#top" aria-label="나현진 실무 도서 큐레이션 홈">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>나현진 실무 도서</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#books">도서</a>
+        <a href="#path">추천 흐름</a>
+        <a href="#why">이런 분께</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Work tools, AI, Learning</span>
+          <h1>일을 정리하고<br>도구를 내 것으로 만드는 다섯 권</h1>
+          <p class="lead">AI를 막연한 유행으로 두지 않고, 노션과 코파일럿 같은 도구를 실제 업무 흐름 안에 넣고, 조직의 학습까지 설계하고 싶은 사람을 위한 큐레이션입니다.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#books">책 살펴보기</a>
+            <a class="btn secondary" href="https://www.yes24.com/Product/Search?query=%EB%82%98%ED%98%84%EC%A7%84" target="_blank" rel="noopener">YES24에서 저자 검색</a>
+          </div>
+          <div class="hero-facts" aria-label="도서 요약">
+            <div class="fact">
+              <strong>5권</strong>
+              <span>AI, 생산성, 교육 실무</span>
+            </div>
+            <div class="fact">
+              <strong>4권</strong>
+              <span>바로 읽는 eBook</span>
+            </div>
+            <div class="fact">
+              <strong>1권</strong>
+              <span>조직 교육 실전서</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-stack" aria-label="도서 표지 모음">
+          <div class="cover-rail">
+            <img src="assets/covers/194648580.jpg" alt="내 일을 아는 실무 비서, 코파일럿 표지">
+            <img src="assets/covers/193990827.jpg" alt="노션, 딱 이만큼만 표지">
+            <img src="assets/covers/193184522.jpg" alt="수학 없이 이해하는 인공지능 이야기 표지">
+            <img src="assets/covers/128265983.jpg" alt="성과를 내는 사람의 생각 정리 표지">
+            <img src="assets/covers/152813243.jpg" alt="성장하는 조직을 만드는 사내 교육의 기술 표지">
+          </div>
+          <div class="stack-caption">실무자의 책상 위에 놓을 수 있는 도구 중심 독서</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="books">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>지금 필요한 주제로 고르기</h2>
+          <p>각 책은 도구 사용법을 길게 늘어놓기보다, 업무 맥락에서 무엇을 바꾸면 되는지에 초점을 맞춥니다.</p>
+        </div>
+
+        <div class="filter-bar" role="toolbar" aria-label="도서 필터">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">전체</button>
+          <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI</button>
+          <button class="filter-button" type="button" data-filter="tool" aria-pressed="false">디지털 도구</button>
+          <button class="filter-button" type="button" data-filter="organization" aria-pressed="false">조직 교육</button>
+        </div>
+
+        <div class="book-grid">
+          <article class="book-card" data-category="ai tool">
+            <div class="cover-box">
+              <img src="assets/covers/194648580.jpg" alt="내 일을 아는 실무 비서, 코파일럿 표지">
+            </div>
+            <div class="book-body">
+              <div class="book-meta">
+                <span class="pill">eBook</span>
+                <span class="pill">2026.08.03</span>
+              </div>
+              <h3>내 일을 아는 실무 비서, 코파일럿</h3>
+              <p>라이선스는 있지만 활용이 막힌 조직과 개인을 위해, 코파일럿을 업무 보조자로 쓰는 관점을 잡아주는 책입니다.</p>
+              <p class="price">11,000원</p>
+              <a class="btn buy" href="https://www.yes24.com/product/goods/194648580" target="_blank" rel="noopener">YES24에서 보기</a>
+            </div>
+          </article>
+
+          <article class="book-card" data-category="tool">
+            <div class="cover-box">
+              <img src="assets/covers/193990827.jpg" alt="노션, 딱 이만큼만 표지">
+            </div>
+            <div class="book-body">
+              <div class="book-meta">
+                <span class="pill">eBook</span>
+                <span class="pill">2026.07.17</span>
+              </div>
+              <h3>노션, 딱 이만큼만</h3>
+              <p>기능 수집보다 목적 정리에 초점을 맞춰, 노션을 오래 쓰는 개인 업무 시스템으로 바꾸는 입문서입니다.</p>
+              <p class="price">10,000원</p>
+              <a class="btn buy" href="https://www.yes24.com/product/goods/193990827" target="_blank" rel="noopener">YES24에서 보기</a>
+            </div>
+          </article>
+
+          <article class="book-card" data-category="ai">
+            <div class="cover-box">
+              <img src="assets/covers/193184522.jpg" alt="수학 없이 이해하는 인공지능 이야기 표지">
+            </div>
+            <div class="book-body">
+              <div class="book-meta">
+                <span class="pill">eBook</span>
+                <span class="pill">2026.07.06</span>
+              </div>
+              <h3>수학 없이 이해하는 인공지능 이야기</h3>
+              <p>공식보다 흐름을 먼저 잡고 싶은 독자를 위해, 생성형 AI가 배우고 답하는 방식을 쉬운 언어로 풀어갑니다.</p>
+              <p class="price">7,000원</p>
+              <a class="btn buy" href="https://www.yes24.com/product/goods/193184522" target="_blank" rel="noopener">YES24에서 보기</a>
+            </div>
+          </article>
+
+          <article class="book-card" data-category="tool ai">
+            <div class="cover-box">
+              <img src="assets/covers/128265983.jpg" alt="성과를 내는 사람의 생각 정리 표지">
+            </div>
+            <div class="book-body">
+              <div class="book-meta">
+                <span class="pill">eBook</span>
+                <span class="pill">2024.06.28</span>
+              </div>
+              <h3>성과를 내는 사람의 생각 정리</h3>
+              <p>기록, 정리, 자동화, 실행력을 하나의 생산성 시스템으로 묶어 성과를 만드는 법을 다룹니다.</p>
+              <p class="price">14,000원</p>
+              <a class="btn buy" href="https://www.yes24.com/product/goods/128265983" target="_blank" rel="noopener">YES24에서 보기</a>
+            </div>
+          </article>
+
+          <article class="book-card" data-category="organization">
+            <div class="cover-box">
+              <img src="assets/covers/152813243.jpg" alt="성장하는 조직을 만드는 사내 교육의 기술 표지">
+            </div>
+            <div class="book-body">
+              <div class="book-meta">
+                <span class="pill">Paperback</span>
+                <span class="pill">2025.09.08</span>
+              </div>
+              <h3>성장하는 조직을 만드는 사내 교육의 기술</h3>
+              <p>강의 기획, 전달, 평가, 운영까지 사내 교육을 변화 촉진의 과정으로 설계하는 실전 안내서입니다.</p>
+              <p class="price">17,010원</p>
+              <a class="btn buy" href="https://www.yes24.com/product/goods/152813243" target="_blank" rel="noopener">YES24에서 보기</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="path" class="path">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>읽는 순서를 정한다면</h2>
+          <p>도구를 먼저 배우기보다, 이해와 적용의 깊이가 자연스럽게 올라가도록 배치했습니다.</p>
+        </div>
+        <div class="path-grid">
+          <article class="step">
+            <span class="num">1</span>
+            <h3>AI의 작동 방식부터 가볍게 이해하기</h3>
+            <p>인공지능을 수학 공식 없이 큰 그림으로 파악하면 이후 도구 선택이 쉬워집니다.</p>
+          </article>
+          <article class="step">
+            <span class="num">2</span>
+            <h3>생각과 기록을 업무 시스템으로 만들기</h3>
+            <p>기록, 정리, 자동화의 기준을 세워야 새 도구가 들어와도 흔들리지 않습니다.</p>
+          </article>
+          <article class="step">
+            <span class="num">3</span>
+            <h3>노션과 코파일럿을 필요한 만큼 적용하기</h3>
+            <p>노션은 정리의 틀로, 코파일럿은 업무 보조자로 가져오면 일상 업무가 가벼워집니다.</p>
+          </article>
+          <article class="step">
+            <span class="num">4</span>
+            <h3>개인의 학습을 조직의 변화로 확장하기</h3>
+            <p>사내 교육 설계까지 연결하면 개인 생산성이 팀의 실행력으로 이어집니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="note-section">
+      <div class="wrap note">
+        <div class="note-title">
+          <span class="eyebrow">For readers</span>
+          <h2>이런 고민이 있다면 특히 잘 맞습니다</h2>
+        </div>
+        <div class="note-list">
+          <div class="note-item">
+            <strong>AI 도입</strong>
+            <p>회사에는 AI 도구가 들어왔지만, 실제 문서 작성과 회의 준비, 분석 업무에 어떻게 붙여야 할지 막막한 경우.</p>
+          </div>
+          <div class="note-item">
+            <strong>도구 피로감</strong>
+            <p>새 앱을 배울 때마다 템플릿만 늘어나고, 정작 나의 업무 흐름은 정리되지 않는 경우.</p>
+          </div>
+          <div class="note-item">
+            <strong>성과 관리</strong>
+            <p>메모, 자료, 아이디어를 쌓아두는 데서 끝내지 않고 결과물과 제안으로 연결하고 싶은 경우.</p>
+          </div>
+          <div class="note-item">
+            <strong>사내 교육</strong>
+            <p>교육을 이벤트가 아니라 구성원의 행동 변화를 만드는 설계 문제로 다루고 싶은 경우.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <div class="cta-box">
+          <div>
+            <h2>오늘 필요한 한 권부터 시작하세요</h2>
+            <p>각 도서 버튼은 YES24 상품 페이지로 연결됩니다. 가격과 판매 상태는 YES24에서 최신 정보를 확인하세요.</p>
+          </div>
+          <a class="btn primary" href="#books">도서 목록으로 이동</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Promotional reading page</span>
+      <span>도서 정보 출처: YES24 상품 페이지</span>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const bookCards = document.querySelectorAll(".book-card");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+
+        bookCards.forEach((card) => {
+          const categories = card.dataset.category.split(" ");
+          const shouldShow = filter === "all" || categories.includes(filter);
+          card.classList.toggle("is-hidden", !shouldShow);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
